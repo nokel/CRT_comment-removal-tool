@@ -1,0 +1,1040 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>crt · Local review</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f5f6f9;
+        color: #182032;
+        font:
+          15px/1.45 Lato,
+          system-ui,
+          sans-serif;
+      }
+      button,
+      select,
+      input {
+        font: inherit;
+        color: inherit;
+      }
+      button,
+      select {
+        border: 1px solid #d6dce6;
+        background: white;
+        padding: 0 15px;
+        font-size: 14px;
+        font-weight: 600;
+        height: 38px;
+        cursor: pointer;
+        border-radius: 8px;
+      }
+      button:hover,
+      select:hover {
+        background: #f1f4fd;
+        border-color: #9caed7;
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+      button.primary {
+        background: #3456d9;
+        color: white;
+        border-color: #3456d9;
+      }
+      button.primary:hover {
+        background: #2748c9;
+      }
+      button.primary:disabled {
+        background: #6474ac;
+      }
+      .row,
+      header,
+      nav,
+      .bar,
+      .bottom,
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .bar,
+      .bottom,
+      nav {
+        justify-content: space-between;
+      }
+      .wrap {
+        width: min(1350px, 94%);
+        margin: auto;
+      }
+      header {
+        background: white;
+        border-bottom: 1px solid #dfe3eb;
+      }
+      nav {
+        min-height: 69px;
+      }
+      nav .row {
+        gap: 18px;
+      }
+      .brand {
+        font-size: 21px;
+        letter-spacing: -0.6px;
+        font-weight: 900;
+        margin-right: 23px;
+      }
+      .logo {
+        width: 34px;
+        height: 34px;
+        display: grid;
+        place-items: center;
+        background: #3456d9;
+        color: #fff;
+        border-radius: 9px;
+        font: 900 22px monospace;
+        letter-spacing: -3px;
+        padding-right: 3px;
+      }
+      .tab {
+        border: 0;
+        background: none;
+        color: #586175;
+        padding: 0 9px;
+        border-radius: 0;
+        height: 68px;
+        border-bottom: 3px solid transparent;
+      }
+      a.tab {
+        display: inline-flex;
+        align-items: center;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      a.tab:hover { color: #2e4fc7; }
+      @media (max-width: 390px) {
+        .brand .logo { display: none; }
+        a.tab { font-size: 13px; }
+      }
+      .tab.on {
+        color: #2e4fc7;
+        border-color: #3456d9;
+      }
+      .sub,
+      small {
+        color: #636e83;
+        font-size: 14px;
+      }
+      .dot {
+        display: inline-block;
+        background: #189367;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        margin-right: 7px;
+      }
+      h1 {
+        margin: 0;
+        font-size: 31px;
+        letter-spacing: -0.95px;
+      }
+      h2 {
+        font-size: 17px;
+        letter-spacing: -0.2px;
+        margin: 0;
+      }
+      .intro {
+        margin: 27px 0 21px;
+      }
+      .intro p,
+      p {
+        margin: 3px 0;
+      }
+      .panel,
+      .card {
+        background: #fff;
+        border: 1px solid #dae0e9;
+        box-shadow: 0 2px 4px #24344e05;
+        border-radius: 13px;
+        overflow: hidden;
+      }
+      .editors {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        margin-bottom: 18px;
+        gap: 16px;
+      }
+      .card {
+        min-width: 0;
+      }
+      .card .bar,
+      .panel > .bar {
+        padding: 12px 17px;
+        border-bottom: 1px solid #e3e7ee;
+        min-height: 59px;
+      }
+      .panel > .bar {
+        padding: 16px 18px;
+      }
+      textarea,
+      pre,
+      code {
+        font-family: "Noto Sans Mono", monospace;
+        font-size: 13px;
+      }
+      textarea,
+      pre {
+        width: 100%;
+        height: clamp(235px, 31vh, 430px);
+        color: #1c2841;
+        padding: 17px;
+        margin: 0;
+        display: block;
+        border: 0;
+        resize: none;
+        outline: none;
+        white-space: pre;
+        overflow: auto;
+        tab-size: 4;
+        line-height: 1.7;
+      }
+      textarea:focus {
+        box-shadow: inset 0 0 0 2px #adbff8;
+      }
+      pre {
+        background: #fbfcff;
+      }
+      b.kw {
+        color: #7251c6;
+        font-weight: 600;
+      }
+      .str {
+        color: #08775d;
+      }
+      .bottom {
+        min-height: 42px;
+        border-top: 1px solid #e3e7ee;
+        padding: 8px 16px;
+        color: #56627a;
+        font-size: 13px;
+      }
+      .bottom input {
+        vertical-align: middle;
+      }
+      .small {
+        height: 32px;
+        font-size: 13px;
+        padding: 0 11px;
+      }
+      .badge {
+        font-size: 12px;
+        font-weight: 700;
+        border-radius: 6px;
+        background: #e8f7ef;
+        color: #13714f;
+        padding: 4px 9px;
+      }
+      .grey {
+        color: #606c81;
+        background: #edf0f5;
+      }
+      .bad {
+        background: #fff2da;
+        color: #884700;
+      }
+      #notes {
+        background: #fff2da;
+        color: #734513;
+        padding: 14px;
+        border-radius: 9px;
+        margin: 0 0 14px;
+      }
+      .table {
+        overflow: auto;
+        max-height: 55vh;
+      }
+      table {
+        border-spacing: 0;
+        border-collapse: collapse;
+        width: 100%;
+        text-align: left;
+      }
+      td,
+      th {
+        padding: 11px 17px;
+        border-bottom: 1px solid #edf0f5;
+        font-size: 14px;
+      }
+      tr:last-child td {
+        border-bottom: 0;
+      }
+      th {
+        color: #69748a;
+        background: #f8f9fc;
+        font-weight: 600;
+        font-size: 13px;
+        position: sticky;
+        top: 0;
+      }
+      td code {
+        white-space: pre-wrap;
+        display: block;
+        min-width: 150px;
+        overflow-wrap: anywhere;
+        max-width: 730px;
+        max-height: 140px;
+        overflow: auto;
+      }
+      td select {
+        height: 32px;
+        font-size: 13px;
+        min-width: 100px;
+        padding: 0 9px;
+      }
+      td:first-child {
+        color: #68758b;
+      }
+      td:last-child,
+      th:last-child {
+        text-align: center;
+        width: 98px;
+      }
+      input {
+        accent-color: #3456d9;
+        width: 16px;
+        height: 16px;
+        cursor: pointer;
+      }
+      td:nth-last-child(2) {
+        width: 135px;
+      }
+      td:nth-child(3) {
+        width: 165px;
+      }
+      td:first-child {
+        width: 80px;
+      }
+      td small {
+        font-size: 13px;
+      }
+      footer {
+        padding: 17px 0 35px;
+      }
+      .empty {
+        text-align: center;
+        padding: 29px;
+        color: #657288;
+      }
+      #toast {
+        position: fixed;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 12px 18px;
+        color: white;
+        background: #1d2840;
+        border-radius: 10px;
+        z-index: 2;
+        max-width: 95%;
+      }
+      #addtext {
+        height: 90px;
+        border: 1px solid #d7deea;
+        border-radius: 8px;
+        margin: 12px 0;
+      }
+      .add {
+        padding: 18px;
+        margin-bottom: 16px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      button:focus-visible,
+      select:focus-visible {
+        outline: 3px solid #a8baff;
+      }
+      @media (max-width: 850px) {
+        .editors {
+          grid-template-columns: 1fr;
+        }
+        .intro {
+          margin: 18px 0;
+        }
+        .brand {
+          margin-right: 3px;
+        }
+        nav .row {
+          gap: 6px;
+        }
+        .tab {
+          height: 55px;
+        }
+        nav > .sub {
+          display: none;
+        }
+        h1 {
+          font-size: 26px;
+        }
+        td,
+        th {
+          padding: 9px;
+        }
+        .card .bar {
+          padding: 11px;
+        }
+        .wrap {
+          width: 94%;
+        }
+        .tab {
+          font-size: 13px;
+        }
+      }
+      @media (max-width: 680px) {
+        .table table,
+        .table tbody {
+          display: block;
+        }
+        .table thead {
+          display: none;
+        }
+        .table tr {
+          display: flex;
+          align-items: center;
+          gap: 9px;
+          flex-wrap: wrap;
+          padding: 14px 16px;
+          border-bottom: 1px solid #e4e8ef;
+        }
+        .table td,
+        .table td:first-child,
+        .table td:nth-child(3),
+        .table td:last-child,
+        .table td:nth-last-child(2) {
+          display: block;
+          width: auto;
+          border: 0;
+          padding: 0;
+        }
+        .table td:nth-child(2) {
+          order: -1;
+          width: 100%;
+        }
+        .table td code {
+          width: 100%;
+          max-height: 110px;
+        }
+        .table td:first-child {
+          font-size: 12px;
+        }
+        #items td:first-child:before {
+          content: "Line ";
+        }
+        .table td:has(select) {
+          margin-left: auto;
+        }
+        #items td:last-child:has(input):before {
+          content: "Train";
+          font-size: 12px;
+        }
+        td input {
+          vertical-align: middle;
+        }
+        .table td small {
+          font-size: 12px;
+        }
+        .table td select {
+          min-width: 74px;
+          padding: 0 4px;
+        }
+        #items td:nth-child(3) {
+          max-width: 125px;
+        }
+        .table {
+          max-height: none;
+        }
+        textarea,
+        pre {
+          height: 205px;
+        }
+        .brand {
+          font-size: 18px;
+        }
+        .tab {
+          padding: 0 4px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav class="wrap">
+        <div class="row">
+          <div class="brand"><span class="logo">//</span>crt</div>
+          <button id="reviewtab" class="tab on">Review</button
+          ><button class="tab" id="traintab">Training set <span id="count">0</span></button>
+          <a class="tab" href="/guide" target="_blank" rel="noopener">Guide</a>
+        </div>
+        <span class="sub"><span class="dot"></span>Running locally</span>
+      </nav>
+    </header>
+    <main class="wrap">
+      <section id="review">
+        <div class="bar intro">
+          <div>
+            <h1>Review comments</h1>
+            <p class="sub">Check each decision before saving a clean copy.</p>
+          </div>
+          <div class="row">
+            <select id="lang" aria-label="Language">
+              <option value="rust">Rust</option>
+              <option value="c">C</option>
+              <option value="cpp">C++</option></select
+            ><input hidden id="file" type="file" accept=".rs,.c,.h,.cpp,.cc,.cxx,.hpp,.hh,.hxx" /><button
+              id="open"
+            >
+              Open file</button
+            ><button id="run" class="primary">Analyze code</button>
+          </div>
+        </div>
+        <div id="notes" hidden></div>
+        <div class="editors">
+          <div class="card">
+            <div class="bar">
+              <h2>Source code</h2>
+              <div class="row">
+                <button id="example" class="small">Load example</button
+                ><button class="small" id="clear">Clear</button>
+              </div>
+            </div>
+            <textarea
+              id="source"
+              wrap="off"
+              aria-label="Source code"
+              spellcheck="false"
+              autocorrect="off"
+              placeholder="Paste source code here…"
+            ></textarea>
+            <div class="bottom">
+              <span id="filename">example.rs</span
+              ><label id="docopt"><input type="checkbox" id="docs" /> Keep Rust doc comments</label>
+            </div>
+          </div>
+          <div class="card">
+            <div class="bar">
+              <div class="row">
+                <h2>Preview</h2>
+                <span class="badge grey" id="status">Ready</span>
+              </div>
+              <div class="row">
+                <button class="small" id="undo" disabled>Undo</button
+                ><button class="small" id="copy" disabled>Copy</button
+                ><button class="small" id="download" disabled>Download</button>
+              </div>
+            </div>
+            <pre id="preview" tabindex="0" aria-label="Preview"></pre>
+            <div class="bottom">
+              <span id="summary">Run analysis to preview changes.</span><span id="verify"></span>
+            </div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="bar">
+            <div>
+              <h2 id="nfound">Decisions</h2>
+              <p class="sub">Choose a label, then tick the examples you want the model to learn.</p>
+            </div>
+            <button class="primary" id="train" disabled>Train on selected</button>
+          </div>
+          <div class="table">
+            <table>
+              <thead>
+                <tr>
+                  <th>Line</th>
+                  <th>Comment</th>
+                  <th>Decision source</th>
+                  <th>Label</th>
+                  <th>
+                    <label
+                      >Train <input type="checkbox" id="all" aria-label="Select all eligible examples"
+                    /></label>
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="items"></tbody>
+            </table>
+            <div id="noitems" class="empty">Analyze code to see comments here.</div>
+          </div>
+        </div>
+        <footer class="sub">
+          Keep preserves a comment. Code flags a false detection and preserves the text. Locked decisions
+          protect syntax and documentation.
+        </footer>
+      </section>
+      <section id="training" hidden>
+        <div class="bar intro">
+          <div>
+            <h1>Training set</h1>
+            <p class="sub">
+              Saved labels guide similar comments in the same language. Every removal still needs parser
+              approval.
+            </p>
+          </div>
+          <button id="export">Export JSON</button>
+        </div>
+        <div class="panel add">
+          <h2>Add an example</h2>
+          <textarea
+            id="addtext"
+            placeholder="Enter a comment starting with // or /*"
+            spellcheck="false"
+            aria-label="New comment"
+          ></textarea>
+          <div class="bar" style="border: 0; padding: 0; min-height: 0">
+            <div class="row">
+              <select id="addlang" aria-label="Example language">
+                <option value="rust">Rust</option>
+                <option value="c">C</option>
+                <option value="cpp">C++</option></select
+              ><select id="addlabel" aria-label="Example label">
+                <option value="keep">Keep</option>
+                <option value="remove">Remove</option>
+                <option value="code">Code</option>
+              </select>
+            </div>
+            <button id="add" class="primary">Train on example</button>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="bar">
+            <div>
+              <h2>Saved examples</h2>
+              <p class="sub">Changing a label or deleting an example updates the model immediately.</p>
+            </div>
+          </div>
+          <div class="table">
+            <table>
+              <thead>
+                <tr>
+                  <th>Language</th>
+                  <th>Example</th>
+                  <th>Label</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="saved"></tbody>
+            </table>
+            <div class="empty" id="empty">
+              No training examples yet. Add one above or select examples in Review.
+            </div>
+          </div>
+        </div>
+        <footer class="sub">
+          Only selected text, language and labels are stored in training.json on this machine. MCP agents
+          can read the trained preferences.
+        </footer>
+      </section>
+      <div id="toast" role="status" hidden></div>
+    </main>
+    <script>
+      const $ = (id) => document.getElementById(id),
+        source = $("source"),
+        lang = $("lang"),
+        labels = { remove: "Remove", keep: "Keep", code: "Code" },
+        names = { rust: "Rust", c: "C", cpp: "C++" },
+        ext = { rust: "rs", c: "c", cpp: "cpp" };
+      const examples = {
+        rust: `/// Build a link to a project.
+fn project_url(name: &str) -> String {
+    // Keep the base address in one place
+    let base = "https://example.org";
+
+    /* TODO: validate the project name */
+    format!("{base}/{name}") // Return the URL
+}`,
+        c: `#include <stdio.h>
+
+// Show a link
+int main(void) {
+    const char *url = "https://example.org";
+    puts(url); /* Print the full address */
+    return 0; // Success
+}`,
+        cpp: `#include <string>
+
+// Return a URL
+std::string link() {
+    auto url = R"(https://example.org)";
+    return url; /* Keep the protocol */
+}`,
+      };
+      let dataset = { rows: [] },
+        result = null,
+        original = "",
+        output = "",
+        overrides = {},
+        picked = new Set(),
+        version = 0,
+        restored = false,
+        timer;
+      function toast(msg) {
+        $("toast").textContent = msg;
+        $("toast").hidden = false;
+        clearTimeout(timer);
+        timer = setTimeout(() => ($("toast").hidden = true), 4200);
+      }
+      async function post(path, data = {}) {
+        let r = await fetch("/" + path, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(data),
+          }),
+          j = await r.json();
+        if (!r.ok) throw Error(j.error || "Request failed");
+        return j;
+      }
+      function node(tag, text) {
+        const n = document.createElement(tag);
+        n.textContent = text;
+        return n;
+      }
+      function cell(tr, value) {
+        const td = document.createElement("td");
+        td.append(value);
+        tr.append(td);
+      }
+      function choice(value, fn, label) {
+        let s = document.createElement("select");
+        for (let [k, v] of Object.entries(labels)) s.add(new Option(v, k));
+        s.value = value;
+        s.onchange = () => fn(s.value);
+        s.setAttribute("aria-label", label);
+        return s;
+      }
+      function color(text) {
+        const pre = $("preview");
+        pre.replaceChildren();
+        if (text.length > 100000) {
+          pre.textContent = text;
+          return;
+        }
+        for (let part of text
+          .split(
+            /("(?:[^"\\]|\\.)*"|\b(?:let|fn|int|auto|return|const|char|void|String|str|std|string|format|include|pub|struct|use|mut|class|for|if|else|match)\b)/g,
+          )
+          .entries()) {
+          if (part[0] % 2) {
+            const tok = node("b", part[1]);
+            tok.className = part[1].startsWith('"') ? "str" : "kw";
+            pre.append(tok);
+          } else pre.append(part[1]);
+        }
+      }
+      function controls(ready) {
+        $("undo").disabled = !ready || !result?.undo;
+        $("copy").disabled = $("download").disabled = !ready;
+        $("undo").textContent = restored ? "Redo" : "Undo";
+      }
+      function setStatus(text, css = "") {
+        $("status").textContent = text;
+        $("status").className = "badge " + css;
+      }
+      function reset() {
+        version++;
+        overrides = {};
+        picked.clear();
+        result = null;
+        restored = false;
+        controls(false);
+        $("preview").textContent = "";
+        $("notes").hidden = true;
+        $("items").replaceChildren();
+        $("noitems").hidden = false;
+        $("noitems").textContent = "Analyze code to see comments here.";
+        $("nfound").textContent = "Decisions";
+        $("summary").textContent = "Run analysis to preview changes.";
+        $("verify").textContent = "";
+        setStatus("Ready", "grey");
+        selected();
+      }
+      function selected() {
+        $("train").disabled = !picked.size || !result || restored;
+        $("train").textContent = picked.size
+          ? "Train on " + picked.size + " selected"
+          : "Train on selected";
+        const total = result?.comments.filter((c) => !c.locked).length || 0;
+        $("all").disabled = !total || restored;
+        $("all").checked = !!total && picked.size === total;
+        $("all").indeterminate = picked.size > 0 && picked.size < total;
+      }
+      function draw() {
+        const cs = result.comments;
+        output = restored ? original : result.code;
+        color(output);
+        controls(true);
+        const bad = result.status === "rolled_back";
+        setStatus(
+          restored ? "Restored" : bad ? "Rolled back" : result.removed ? "Verified" : "Unchanged",
+          bad ? "bad" : restored || !result.removed ? "grey" : "",
+        );
+        $("notes").hidden = !result.warnings.length;
+        $("notes").textContent = result.warnings.join(" ");
+        $("summary").textContent = restored
+          ? "Original restored exactly"
+          : bad
+            ? "Original retained"
+            : result.removed + " removed · " + (cs.length - result.removed) + " kept";
+        $("verify").textContent = !restored && result.removed ? "✓ Undo verified" : "";
+        $("nfound").textContent = "Decisions (" + cs.length + ")";
+        $("items").replaceChildren();
+        $("noitems").hidden = !!cs.length;
+        $("noitems").textContent = bad ? "Review the warning above." : "No comments found.";
+        for (const c of cs) {
+          const tr = node("tr", "");
+          cell(tr, String(c.line));
+          cell(tr, node("code", c.text));
+          cell(
+            tr,
+            node(
+              "small",
+              c.locked
+                ? c.reason
+                : c.start in overrides
+                  ? "Manual"
+                  : c.learned
+                    ? "Learned · " + Math.round(c.similarity * 100) + "% match"
+                    : c.doc
+                      ? "Rust doc comment"
+                      : "Base model",
+            ),
+          );
+          if (c.locked || restored || bad) {
+            cell(tr, "Keep");
+            cell(tr, "—");
+          } else {
+            cell(
+              tr,
+              choice(
+                c.decision,
+                (v) => {
+                  overrides[c.start] = v;
+                  analyze();
+                },
+                "Label on line " + c.line,
+              ),
+            );
+            const box = document.createElement("input");
+            box.type = "checkbox";
+            box.checked = picked.has(c.start);
+            box.setAttribute("aria-label", "Train on line " + c.line);
+            box.onchange = () => {
+              if (box.checked) picked.add(c.start);
+              else picked.delete(c.start);
+              selected();
+            };
+            cell(tr, box);
+          }
+          $("items").append(tr);
+        }
+        selected();
+      }
+      async function analyze() {
+        const id = ++version;
+        controls(false);
+        $("train").disabled = true;
+        setStatus("Checking…", "grey");
+        restored = false;
+        try {
+          const r = await post("remove", {
+            language: lang.value,
+            code: original,
+            remove_docs: !$("docs").checked,
+            decisions: overrides,
+          });
+          if (id !== version) return;
+          result = r;
+          draw();
+        } catch (e) {
+          if (id === version) {
+            reset();
+            toast(e.message);
+          }
+        }
+      }
+      function example() {
+        reset();
+        original = source.value = examples[lang.value];
+        $("filename").textContent = "example." + ext[lang.value];
+        analyze();
+      }
+      source.oninput = () => {
+        original = source.value;
+        $("filename").textContent = "snippet." + ext[lang.value];
+        reset();
+      };
+      $("clear").onclick = () => {
+        source.value = "";
+        source.oninput();
+        source.focus();
+      };
+      $("example").onclick = example;
+      $("run").onclick = () => {
+        reset();
+        analyze();
+      };
+      $("docs").onchange = () => {
+        reset();
+        analyze();
+      };
+      lang.onchange = () => {
+        const exampleLoaded =
+          $("filename").textContent.startsWith("example.") && Object.values(examples).includes(original);
+        $("docopt").hidden = lang.value !== "rust";
+        reset();
+        if (exampleLoaded) example();
+        else if (original) analyze();
+      };
+      $("open").onclick = () => $("file").click();
+      $("file").onchange = async (e) => {
+        let f = e.target.files[0];
+        if (!f) return;
+        e.target.value = "";
+        try {
+          if (f.size > 2097152) throw Error("Choose a file up to 2 MiB.");
+          const data = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(
+            await f.arrayBuffer(),
+          );
+          reset();
+          original = data;
+          source.value = data;
+          $("filename").textContent = f.name;
+          const suffix = f.name.split(".").pop();
+          lang.value = suffix === "rs" ? "rust" : ["c", "h"].includes(suffix) ? "c" : "cpp";
+          $("docopt").hidden = lang.value !== "rust";
+          analyze();
+        } catch (err) {
+          toast(err.message);
+        }
+      };
+      $("undo").onclick = async () => {
+        const id = version;
+        try {
+          if (!restored) {
+            const r = await post("restore", { code: result.code, undo: result.undo });
+            if (id !== version) return;
+            if (r.code !== original) throw Error("Restoration failed");
+            picked.clear();
+          }
+          restored = !restored;
+          draw();
+        } catch (e) {
+          toast(e.message);
+        }
+      };
+      $("copy").onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(output);
+          toast("Copied to clipboard");
+        } catch {
+          toast("Select the preview and press Ctrl+C to copy.");
+        }
+      };
+      function download(text, name) {
+        let a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob([text], { type: "text/plain" }));
+        a.download = name;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      }
+      $("download").onclick = () =>
+        download(output, (restored ? "restored-" : "clean-") + $("filename").textContent);
+      $("all").onchange = () => {
+        picked.clear();
+        if ($("all").checked) for (const c of result.comments) if (!c.locked) picked.add(c.start);
+        draw();
+      };
+      function showData() {
+        $("count").textContent = dataset.rows.length;
+        $("saved").replaceChildren();
+        $("empty").hidden = !!dataset.rows.length;
+        $("export").disabled = !dataset.rows.length;
+        dataset.rows.forEach((r, i) => {
+          let tr = node("tr", "");
+          cell(tr, names[r.language]);
+          cell(tr, node("code", r.text));
+          cell(
+            tr,
+            choice(
+              r.label,
+              (v) => save(dataset.rows.map((x, k) => (k === i ? { ...x, label: v } : x))),
+              "Training label " + (i + 1),
+            ),
+          );
+          const del = node("button", "Delete");
+          del.className = "small";
+          del.onclick = () => {
+            if (confirm("Delete this training example?")) save(dataset.rows.filter((_, k) => k !== i));
+          };
+          cell(tr, del);
+          $("saved").append(tr);
+        });
+      }
+      async function save(rows) {
+        try {
+          dataset = await post("train", { rows, revision: dataset.revision });
+          showData();
+          for (const a of picked) delete overrides[a];
+          picked.clear();
+          if (original) await analyze();
+          toast("Training updated · " + dataset.rows.length + " saved");
+          return true;
+        } catch (e) {
+          toast(e.message);
+          showData();
+          return false;
+        }
+      }
+      $("train").onclick = () => {
+        const items = result.comments
+          .filter((c) => picked.has(c.start) && !c.locked)
+          .map((c) => ({ language: lang.value, text: c.text, label: c.decision }));
+        save([...dataset.rows, ...items]);
+      };
+      $("add").onclick = async () => {
+        const text = $("addtext").value.trim();
+        if (!/^\/[/*]/.test(text)) return toast("Start the example with // or /*");
+        if (
+          await save([
+            ...dataset.rows,
+            { language: $("addlang").value, text, label: $("addlabel").value },
+          ])
+        )
+          $("addtext").value = "";
+      };
+      $("export").onclick = () => download(JSON.stringify(dataset.rows, null, 2), "training.json");
+      function tab(train) {
+        $("training").hidden = !train;
+        $("review").hidden = train;
+        $("traintab").classList.toggle("on", train);
+        $("reviewtab").classList.toggle("on", !train);
+        if (train) $("addlang").value = lang.value;
+      }
+      $("traintab").onclick = () => tab(true);
+      $("reviewtab").onclick = () => tab(false);
+      post("examples")
+        .then((d) => {
+          dataset = d;
+          showData();
+          example();
+        })
+        .catch((e) => toast(e.message));
+    </script>
+  </body>
+</html>

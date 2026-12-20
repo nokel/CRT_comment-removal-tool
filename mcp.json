@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "crt": {
+      "command": "/usr/bin/python3",
+      "args": [
+        "-B",
+        "/home/nokel/crt_comment-removal-tool/crt.py",
+        "mcp"
+      ]
+    }
+  }
+}
